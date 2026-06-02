@@ -12,6 +12,7 @@ Usage:
 import argparse
 import base64
 import json
+import os
 import re
 import subprocess
 import sys
@@ -19,7 +20,7 @@ from datetime import datetime
 from pathlib import Path
 
 API_URL = "https://api.acemusic.ai/v1/chat/completions"
-API_KEY = "8e3e07853d4b462d8863aa69344ec6cd"
+API_KEY = os.environ.get("ACEMUSIC_API_KEY", "")
 MODEL   = "acemusic/acestep-v1.5-turbo"
 PRESETS_DIR = Path(__file__).parent / "presets"
 
